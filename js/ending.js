@@ -17,7 +17,7 @@
  function vocative(value){const name=givenName(value);const last=name.charCodeAt(name.length-1);if(last>=0xac00&&last<=0xd7a3)return name+((last-0xac00)%28?'아.':'야.');return name+'.';}
  async function intro(){show('blackScene');await wait(1800);show('nameScene');$('guestName').focus();}
  $('guestForm').addEventListener('submit',e=>{e.preventDefault();const name=$('guestName').value.trim();if(!name){$('guestName').focus();return;}guest=name;show('mirrorScene');$('approachMirror').focus();});
- const memories=['images/cherrydollroom.png','images/blackroseroom.png','images/miroroom-shoes.png','images/bubblyroom-shoes.png','images/bloom-rot-room.png','images/sageroom.png'];
+ const memories=['images/cherrydollroom.jpg','images/blackroseroom.jpg','images/miroroom-shoes.jpg','images/bubblyroom-shoes.jpg','images/bloom-rot-room.jpg','images/sageroom.jpg'];
  for(const src of memories){const img=new Image();img.src=src;}
  $('approachMirror').addEventListener('click',async()=>{
   if(started)return;started=true;window.HotelAudio?.effect('mirror');$('approachMirror').disabled=true;$('mirrorGuide').hidden=true;$('mirrorCanvas').classList.add('approaching');await wait(3800);$('humanShadow').classList.add('visible');await wait(1800);
@@ -25,6 +25,6 @@
   $('mirrorCanvas').classList.add('final-approach');$('humanShadow').classList.add('visible','final-shadow');await wait(2800);show('blackScene');$('blackWords').textContent='';await wait(1100);step=0;dialogue();
  });
  function dialogue(){if(step===0)window.HotelAudio?.warm();show('dialogueScene');$('endingWords').textContent=step===0?'나였구나.':step===1?'네가 실패했다고 생각한 그 모든 여정에서\n너는 우리를 만들어냈어.':'넌 해냈어.';$('calledName').hidden=true;$('nextDialogue').hidden=step===2;$('endingLinks').hidden=true;$('endingWords').classList.remove('line-appear');void $('endingWords').offsetWidth;$('endingWords').classList.add('line-appear');if(step<2)$('nextDialogue').focus();else finish();}
- async function finish(){const s=window.readHotelStory();s.endingSeen=true;s.pending=[];window.saveHotelStory(s);localStorage.setItem('ayst-complete','true');await wait(1400);$('calledName').textContent=vocative(guest);$('calledName').hidden=false;await wait(3200);$('endingLinks').hidden=false;}
- $('nextDialogue').addEventListener('click',()=>{if(step>=2)return;step++;dialogue();});$('replayEnding').addEventListener('click',()=>window.location.reload());intro();
+ async function finish(){const s=window.readHotelStory();s.endingSeen=true;s.pending=[];window.saveHotelStory(s);await wait(1400);$('calledName').textContent=vocative(guest);$('calledName').hidden=false;await wait(3200);$('endingLinks').hidden=false;}
+ $('nextDialogue').addEventListener('click',()=>{if(step>=2)return;step++;dialogue();});$('replayEnding').addEventListener('click',()=>window.location.replace('ending.html'));intro();
 })();

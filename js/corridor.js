@@ -37,3 +37,13 @@ async function startHotelBlackout(){
   const dismiss=()=>{if(dismissed)return;dismissed=true;subtitle.remove();showNext()};close.addEventListener('click',dismiss);setTimeout(dismiss,6500);
  };showNext();
 })();
+
+// Prefetch one room at a time so the current scene keeps network priority.
+(() => {
+ const owner=window.parent!==window?window.parent:window;
+ if(owner.HotelRoomImages)return;
+ const images=owner.HotelRoomImages=[];
+ const sources=["images/cherrydollroom.jpg","images/blackroseroom.jpg","images/miroroom-shoes.jpg","images/bubblyroom-shoes.jpg","images/bloom-rot-room.jpg","images/sageroom.jpg"];
+ const next=()=>{const src=sources.shift();if(!src)return;const img=new Image();img.decoding='async';img.fetchPriority='low';images.push(img);img.onload=img.onerror=()=>setTimeout(next,0);img.src=src;};
+ if(document.readyState==='complete')next();else window.addEventListener('load',next,{once:true});
+})();

@@ -1,1 +1,16 @@
-(() => {const frame=document.getElementById('hotelView');const scene=new URLSearchParams(location.search).get('scene')||'index.html';function valid(path){try{const u=new URL(path,location.href);return u.origin===location.origin&&u.pathname.startsWith(location.pathname.slice(0,location.pathname.lastIndexOf('/')+1))&&u.pathname.endsWith('.html')&&!u.pathname.endsWith('/player.html')?u:null}catch(_){return null}}const url=valid(scene)||new URL('index.html',location.href);frame.src=url.href;frame.addEventListener('load',()=>{try{document.title=frame.contentDocument.title;const u=new URL(frame.contentWindow.location.href);history.replaceState(null,'','player.html?scene='+encodeURIComponent(u.pathname.split('/').pop()+u.search+u.hash));}catch(_){}});})();
+(() => {
+  const frame = document.getElementById('hotelView');
+  const fresh = () => ({ rooms: {}, interviews: {}, story: { order: [], pending: [], endingSeen: false } });
+  window.HotelGameState = fresh();
+  // A fresh page load always opens the title screen, even from a bookmarked room.
+  frame.addEventListener('load', () => {
+    try {
+      document.title = frame.contentDocument.title;
+      const url = new URL(frame.contentWindow.location.href);
+      if (url.pathname.endsWith('/index.html')) window.HotelGameState = fresh();
+      history.replaceState(null, '', 'player.html?scene=' + encodeURIComponent(url.pathname.split('/').pop()));
+    } catch (_) {}
+  });
+  window.addEventListener('pageshow', event => { if (event.persisted) window.location.reload(); });
+  frame.src = new URL('index.html', location.href).href;
+})();
