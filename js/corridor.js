@@ -22,7 +22,6 @@ async function startHotelBlackout(){
     }
   }
   document.querySelector('#visited-count').textContent = `${done} / ${total} ROOMS EXPLORED`;
-  if (done === total) document.querySelector('#final-door').hidden = false;
 })();
 
 (() => {
