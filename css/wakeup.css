@@ -53,3 +53,7 @@
 .wakeup-skip{font-family:'Noto Serif KR','Batang',Georgia,serif}
 @media(max-width:650px){.wakeup-door-hint{font-size:clamp(12px,2.6vw,16px);padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){.wakeup-door::before{transition:none}}
+
+/* Keep the next cue centered independently of font glyph metrics. */
+.wakeup-next{padding:0;display:flex;align-items:center;justify-content:center;align-self:center}
+.wakeup-next svg{display:block;width:18px;height:18px;flex:none}
