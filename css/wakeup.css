@@ -55,4 +55,4 @@
 @media(prefers-reduced-motion:reduce){.wakeup-door::before{transition:none}}
 
 /* Align the original arrow with the dialogue, overriding shared button margins. */
-.wakeup-dialogue .wakeup-next{margin:0;padding:0;display:flex;align-items:center;justify-content:center;align-self:center}
+#dialogue #nextDialogue{margin:0;padding:0;display:flex;align-items:center;justify-content:center;align-self:center}
