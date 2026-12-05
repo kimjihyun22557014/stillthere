@@ -5,34 +5,61 @@
  const title = document.getElementById('currentChapter');
  const prev = document.getElementById('previousSlide');
  const next = document.getElementById('nextSlide');
+ const desktop = matchMedia('(min-width:801px)');
  let current = 0;
- function update() {
-   const line = Math.min(innerHeight * .38, 300);
-   let index = 0;
-   slides.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) index = i; });
-   current = index;
-   counter.textContent = `${index + 1} / ${slides.length}`;
-   title.textContent = slides[index].dataset.title;
-   prev.disabled = index === 0; next.disabled = index === slides.length - 1;
-   const ranges = [[1,1],[2,3],[4,5],[6,9],[10,11]];
-   document.querySelectorAll('.chapter-nav a').forEach((a, i) => {
-     if (index >= ranges[i][0] && index <= ranges[i][1]) a.setAttribute('aria-current', 'step');
-     else a.removeAttribute('aria-current');
-   });
+ const indexFromHash = () => slides.findIndex(s => '#' + s.id === location.hash);
+ function paint() {
+   counter.textContent = `${current + 1} / ${slides.length}`;
+   title.textContent = slides[current].dataset.title;
+   prev.disabled = current === 0; next.disabled = current === slides.length - 1;
+   try { sessionStorage.setItem('presentation-position', slides[current].id); } catch (_) {}
  }
- function go(delta) { slides[Math.max(0, Math.min(slides.length - 1, current + delta))].scrollIntoView({block:'start'}); }
- prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+ function display(index, changeHash = true) {
+   current = Math.max(0, Math.min(slides.length - 1, index));
+   if (desktop.matches) {
+     slides.forEach((s, i) => { s.hidden = i !== current; });
+     slides[current].scrollTop = 0;
+   } else {
+     slides.forEach(s => { s.hidden = false; });
+     slides[current].scrollIntoView({block:'start'});
+   }
+   if (changeHash) history.replaceState(null, '', '#' + slides[current].id);
+   paint();
+ }
+ function mode() {
+   document.body.classList.toggle('deck-mode', desktop.matches);
+   display(current, false);
+ }
+ let initial = indexFromHash();
+ if (initial < 0 && !location.hash) {
+   try { initial = slides.findIndex(s => s.id === sessionStorage.getItem('presentation-position')); } catch (_) {}
+ }
+ current = Math.max(0, initial);
+ mode();
+ desktop.addEventListener('change', mode);
+ prev.addEventListener('click', () => display(current - 1));
+ next.addEventListener('click', () => display(current + 1));
  document.addEventListener('keydown', e => {
    if (e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(1); }
-   if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+   if (['ArrowRight','PageDown'].includes(e.key)) { e.preventDefault(); display(current + 1); }
+   if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); display(current - 1); }
  });
+ document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+   const index = slides.findIndex(s => '#' + s.id === a.getAttribute('href'));
+   if (index >= 0) { e.preventDefault(); display(index); }
+ }));
+ addEventListener('hashchange', () => { const index = indexFromHash(); if (index >= 0) display(index, false); });
  let pending = false;
- addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(() => { update(); pending = false; }); } }, {passive:true});
- addEventListener('resize', update);
- document.querySelectorAll('[data-mode][type=button]').forEach(button => button.addEventListener('click', () => {
+ addEventListener('scroll', () => {
+   if (desktop.matches || pending) return;
+   pending = true;
+   requestAnimationFrame(() => {
+     slides.forEach((s, i) => { if (s.getBoundingClientRect().top <= Math.min(innerHeight * .38,300)) current = i; });
+     paint(); pending = false;
+   });
+ }, {passive:true});
+ document.querySelectorAll('.compare-controls button').forEach(button => button.addEventListener('click', () => {
    document.getElementById('uiCompare').dataset.mode = button.dataset.mode;
    document.querySelectorAll('.compare-controls button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
  }));
- update();
 })();
