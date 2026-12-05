@@ -1,0 +1,98 @@
+[
+  {
+    "id": "cover",
+    "title": "Are you still there?",
+    "keyMessage": "매거진 에세이를 가상 공간 체험으로 확장",
+    "visual": "실제 복도 배경",
+    "evidence": "제작자 설명",
+    "next": "책 원본 소개"
+  },
+  {
+    "id": "origin",
+    "title": "출발점",
+    "keyMessage": "과거의 감정을 가진 여섯 캐릭터와 현재 작가의 인터뷰",
+    "visual": "책 표지와 Cherry Doll 내지",
+    "evidence": "책 PDF 1~3페이지",
+    "next": "웹으로 확장한 이유"
+  },
+  {
+    "id": "experience",
+    "title": "책에서 웹으로",
+    "keyMessage": "가이드를 먼저 읽던 책에서 직접 추측하는 웹으로",
+    "visual": "책 도입 내지와 웹 방 이미지",
+    "evidence": "책 PDF 2페이지, 제작자 설명",
+    "next": "의도한 체험 흐름"
+  },
+  {
+    "id": "journey",
+    "title": "플레이 흐름",
+    "keyMessage": "탐색하면서 단서를 쌓고 엔딩에서 연결",
+    "visual": "5단계 흐름, 실제 복도",
+    "evidence": "제작자의 의도와 실제 구현",
+    "next": "관찰"
+  },
+  {
+    "id": "observations",
+    "title": "사용자 반응",
+    "keyMessage": "진입, 읽기, 쓰기의 부담은 서로 다르다",
+    "visual": "참여자 2,5,7 발언과 관찰",
+    "evidence": "구글 분석표, 2026.11.21~25, 7명",
+    "next": "예상과 실제 비교"
+  },
+  {
+    "id": "gap",
+    "title": "예상과 실제",
+    "keyMessage": "기능을 늘리는 것이 매력을 늘리지는 않는다",
+    "visual": "3열 비교",
+    "evidence": "참여자 1,2,3,5,7; 제작자 설명",
+    "next": "구체적 판단"
+  },
+  {
+    "id": "decisions",
+    "title": "질문과 아카이브 삭제",
+    "keyMessage": "재방문 유도보다 첫 탐색의 부담을 낮추는 데 집중",
+    "visual": "의도-근거-판단",
+    "evidence": "참여자 1,5 및 제작자 설명; 재방문 통계 미확인",
+    "next": "사용성 보강"
+  },
+  {
+    "id": "interface",
+    "title": "가독성과 행동 유도",
+    "keyMessage": "서사적 추측과 조작 혼란을 구분",
+    "visual": "수정 전후 UI 재현 전환",
+    "evidence": "같은 전공 참여자7 피드백; 제작 기록",
+    "next": "타깃 재검토"
+  },
+  {
+    "id": "audience",
+    "title": "타깃 확장 가능성",
+    "keyMessage": "20~30대 여성에서 독서 경험 많은 50대 이상까지 고려",
+    "visual": "초기 타깃과 확장 가능성",
+    "evidence": "참여자 3,4; 50대 전체에 일반화하지 않음",
+    "next": "유지한 경험"
+  },
+  {
+    "id": "choices",
+    "title": "유지한 것과 AI 활용",
+    "keyMessage": "핵심 서사는 유지하되 구현을 선택·수정·거절",
+    "visual": "유지, 추가확인, AI 역할",
+    "evidence": "제작 대화 기록과 사용자 설명",
+    "next": "최종 결과"
+  },
+  {
+    "id": "result",
+    "title": "최종 결과",
+    "keyMessage": "질문과 아카이브를 삭제하고 여섯 방과 엔딩에 집중",
+    "visual": "실제 엔딩 이미지; 소감 자리",
+    "evidence": "현재 작품 구현; 소감은 발표자 추후 작성",
+    "next": "작품 연결"
+  },
+  {
+    "id": "closing",
+    "title": "Are you still there?",
+    "keyMessage": "책에서 공간으로 확장한 실제 작품 체험",
+    "visual": "작품 링크",
+    "evidence": "player.html",
+    "next": "종료"
+  }
+]
