@@ -12,16 +12,24 @@ async function startHotelBlackout(){
 (() => {
   const total = 6;
   let done = 0;
+  const roomNames = ["Cherry Doll","Black Rose","Miro","Bubbly","Bloom & Rot","Sage"];
+  const story = window.readHotelStory();
   for (let i = 1; i <= total; i++) {
     const items = window.readRoomProgress(i);
     const door = document.querySelector(`.corridor-door[data-room="${i}"]`);
-    if (items.size === 3) {
+    const cleared = items.size === 3 && window.hasReadInterview(i);
+    const lamp = document.querySelector(`[data-lamp="${i}"]`);
+    lamp.classList.toggle("is-lit",cleared);
+    if(cleared && story.order[story.order.length-1]===i && story.pending.length)lamp.classList.add("just-lit");
+    const marker = document.createElement("li");marker.className=cleared?"is-complete":"";marker.textContent=String(i).padStart(2,"0");marker.setAttribute("aria-label",roomNames[i-1]+(cleared?" 클리어":" 미완료"));document.getElementById("roomStatusList").appendChild(marker);
+    if (cleared) {
       done++;
       door.classList.add('completed');
       door.setAttribute('aria-label', door.getAttribute('aria-label') + ' — 탐색 완료');
     }
   }
-  document.querySelector('#visited-count').textContent = `${done} / ${total} ROOMS EXPLORED`;
+  document.querySelector('#visited-count').textContent = `${done} / ${total}`;
+  document.querySelector('.corridor-art').style.setProperty('--corridor-brightness',String(.62+done*.055));
 })();
 
 (() => {

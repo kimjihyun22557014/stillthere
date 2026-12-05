@@ -30,3 +30,14 @@
 @media(prefers-reduced-motion:reduce){.wakeup-scene img{transition-duration:.12s!important}}
 
 .wakeup-skip{right:max(20px,4vw);bottom:max(18px,env(safe-area-inset-bottom));min-height:36px;display:flex;align-items:center}
+
+/* The doorway is an explicit interactive target. */
+.wakeup-door{border:2px solid transparent;border-radius:46% 46% 4% 4%;transition:background .25s,border-color .25s,box-shadow .25s}
+.wakeup-door::after{content:'';position:absolute;left:8%;top:62%;width:18px;height:18px;border-radius:50%;background:#fff0bd;box-shadow:0 0 18px 6px #ffdd8b77;opacity:0;transition:opacity .25s}
+.wakeup-door:hover,.wakeup-door:focus-visible{background:linear-gradient(90deg,#ffdc7d1c,transparent 40%,#ffdc7d16);border-color:#ffe2aab3;box-shadow:inset 0 0 36px #ffdd8b2e,0 0 26px #ffdd8b44}
+.wakeup-door:hover::after,.wakeup-door:focus-visible::after{opacity:1}
+.wakeup-door-hint{font-family:Georgia,'Noto Serif KR',serif;font-size:clamp(16px,1.65vw,25px);font-weight:600;line-height:1.5;letter-spacing:.02em;white-space:nowrap;background:#24142ee8;color:#fff0d1;padding:13px 20px;border:1px solid #e8c58e;border-radius:6px;box-shadow:0 4px 20px #160d2480;transition:background .25s,color .25s,box-shadow .25s}
+.wakeup-door:hover+.wakeup-door-hint,.wakeup-door:focus-visible+.wakeup-door-hint{background:#f2d4a2;color:#332136;box-shadow:0 4px 26px #ffdf9b44}
+.wakeup-skip{font-size:14px;color:#f8e6db;letter-spacing:.12em}
+@media(max-width:650px){.wakeup-door-hint{font-size:clamp(12px,2.6vw,16px);padding:9px 11px}.wakeup-door::after{width:10px;height:10px}.wakeup-skip{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.wakeup-door,.wakeup-door::after,.wakeup-door-hint{transition:none}}
