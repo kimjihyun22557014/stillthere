@@ -10,3 +10,7 @@
 /* Retain the original title composition; only replace the right-hand artwork. */
 .title-game-thumb{width:100%;max-width:440px}.title-game-thumb img{width:100%;height:auto;box-shadow:12px 18px 40px #08040f55}
 @media(max-width:800px){.clean-cover .title-game-thumb{max-width:290px;justify-self:end}}
+
+/* Show the source book beside its web extension. */
+.clean-cover{grid-template-columns:1fr 1.25fr;gap:5vw}.title-art-pair{display:grid;grid-template-columns:.397fr 1fr;align-items:center;gap:20px;width:100%;max-width:650px;justify-self:end}.title-art-pair figure{margin:0;min-width:0}.title-art-pair img{display:block;width:100%;height:auto;box-shadow:10px 16px 32px #08040f55}
+@media(max-width:800px){.clean-cover{grid-template-columns:1fr}.title-art-pair{max-width:420px;gap:14px;justify-self:end}}
