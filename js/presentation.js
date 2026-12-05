@@ -11,6 +11,7 @@
  function paint() {
    counter.textContent = `${current + 1} / ${slides.length}`;
    title.textContent = slides[current].dataset.title;
+   document.body.classList.toggle('paper-slide', slides[current].classList.contains('paper'));
    prev.disabled = current === 0; next.disabled = current === slides.length - 1;
    try { sessionStorage.setItem('presentation-position', slides[current].id); } catch (_) {}
  }
