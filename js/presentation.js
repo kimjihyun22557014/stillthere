@@ -39,6 +39,7 @@
  current = Math.max(0, initial);
  mode();
  desktop.addEventListener('change', mode);
+ document.addEventListener('presentationnext',()=>display(current+1));
  prev.addEventListener('click', () => display(current - 1));
  next.addEventListener('click', () => display(current + 1));
  document.addEventListener('keydown', e => {
@@ -86,12 +87,12 @@
   document.body.classList.add('interface-demo-open');document.querySelector('main').inert=true;
   setMode('before');title.focus();
  }
- function dismiss(animated=true){
+ function dismiss(animated=true,advance=false){
   if(scene==='corridor'&&animated)compared=true;
   document.body.classList.remove('interface-demo-open');document.querySelector('main').inert=false;
   if(!animated){clearTimeout(closingTimer);modal.hidden=true;modal.classList.remove('leaving');return}
   modal.classList.remove('entering');modal.classList.add('leaving');
-  closingTimer=setTimeout(()=>{modal.hidden=true;modal.classList.remove('leaving');gallery.classList.remove('revealed');void gallery.offsetWidth;gallery.classList.add('revealed');if(returnFocus&&returnFocus.isConnected&&!returnFocus.closest('[hidden]'))returnFocus.focus();else document.querySelector('[data-demo="room"]').focus()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:450);
+  closingTimer=setTimeout(()=>{modal.hidden=true;modal.classList.remove('leaving');if(advance){document.dispatchEvent(new Event('presentationnext'));return}gallery.classList.remove('revealed');void gallery.offsetWidth;gallery.classList.add('revealed');if(returnFocus&&returnFocus.isConnected&&!returnFocus.closest('[hidden]'))returnFocus.focus();else document.querySelector('[data-demo="room"]').focus()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:450);
  }
  document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>open(button.dataset.demo)));
  document.addEventListener('keydown',e=>{
@@ -99,7 +100,7 @@
   const forwards=['ArrowRight','PageDown',' ','Enter'].includes(e.key),backwards=['ArrowLeft','PageUp'].includes(e.key);
   if(!modal.hidden){
    if(forwards||backwards||e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();
-    if(e.key==='Escape')dismiss();else if(backwards){if(mode==='after'&&scenes[scene].before)setMode('before');else dismiss()}else if(scenes[scene].before&&mode==='before')setMode('after');else dismiss();
+    if(e.key==='Escape')dismiss();else if(backwards){if(mode==='after'&&scenes[scene].before)setMode('before');else dismiss()}else if(scenes[scene].before&&mode==='before')setMode('after');else dismiss(true,scene==='corridor');
    }else if(e.key==='Tab'){e.preventDefault();title.focus()}
    return;
   }
