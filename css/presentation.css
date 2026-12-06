@@ -141,3 +141,9 @@ body{background:var(--paper)}
 .clarity-fast>a img{height:min(42vh,450px);width:auto;max-width:100%;object-fit:contain}
 @media(min-width:801px) and (max-height:850px){.clarity-pc-images{min-height:32vh}.clarity-pc-images img{height:auto}.clarity-fast>a img{height:36vh}}
 @media(max-width:800px){.clarity-comparison,.clarity-pc-images{grid-template-columns:1fr}.clarity-fast>a img{height:auto;width:100%}}
+
+/* One clear conclusion from the observation process. */
+.deck-mode .conclusion-slide .conclusion-kicker{font-size:clamp(16px,1.3vw,22px);color:#77577c;margin-bottom:28px}
+.deck-mode .conclusion-slide h2{font-size:clamp(38px,4.5vw,78px);line-height:1.55;margin:0 0 32px;letter-spacing:-.045em}
+.deck-mode .conclusion-slide .conclusion-support{font-size:clamp(20px,1.7vw,29px);line-height:1.85;margin:0}
+@media(max-width:800px){.conclusion-slide{padding-block:90px}.conclusion-slide h2{font-size:36px;line-height:1.6}.conclusion-slide .conclusion-kicker{color:#77577c;font-size:15px}.conclusion-slide .conclusion-support{font-size:18px}}
