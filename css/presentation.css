@@ -178,3 +178,14 @@ body.interface-demo-open .canvas-arrows{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.interface-demo{transition:none}.interface-demo.entering,.demo-image-stage img,.interface-gallery.revealed{animation:none}}
 
 .demo-toggle[hidden]{display:none!important}
+
+/* Match the source character across book and web. */
+.result-book-web{display:grid;grid-template-columns:1fr 40px 1.05fr;gap:14px;align-items:center}
+.result-book-web figure{min-width:0}
+.deck-mode #result .result-visual-label{font-size:16px;color:#77577c;margin:0 0 14px;line-height:1.5}
+.result-book-web img{width:100%;height:auto;max-height:none;object-fit:contain;box-shadow:0 6px 20px #38223818}
+.result-book-web a{display:block;cursor:zoom-in}
+.result-web-scenes a+a{margin-top:18px}
+.result-transform-arrow{width:40px;height:32px;fill:none;stroke:#77577c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.deck-mode #result>.split{grid-template-columns:1.15fr 1fr;gap:4vw}
+@media(max-width:800px){.result-book-web{grid-template-columns:1fr 30px 1fr;gap:10px}.result-transform-arrow{width:30px}.result-visual-label{font-size:14px;color:#77577c}}
