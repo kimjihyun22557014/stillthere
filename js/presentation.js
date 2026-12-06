@@ -64,8 +64,7 @@
 
 (() => {
  const modal=document.getElementById('interfaceDemo'),gallery=document.getElementById('interfaceGallery');
- const before=document.getElementById('demoImageBefore'),after=document.getElementById('demoImageAfter');
- const title=document.getElementById('demoTitle'),first=document.getElementById('demoBefore'),second=document.getElementById('demoAfter'),close=document.getElementById('demoClose');
+ const before=document.getElementById('demoImageBefore'),after=document.getElementById('demoImageAfter'),title=document.getElementById('demoTitle');
  const scenes={
  corridor:{title:'복도',before:'ui-corridor-before.jpg',after:'ui-corridor-after.jpg'},
  room:{title:'방 상·하단 글자와 버튼',before:'ui-room-before.jpg',after:'ui-room-after.jpg'},
@@ -73,38 +72,43 @@
  scroll:{title:'인터뷰 스크롤 안내',after:'ui-scroll-after.jpg'},
  ending:{title:'눈에 띄는 엔딩 버튼',after:'ui-ending-after.jpg'}
  };
- let scene='corridor',mode='before',previousSlide='',returnFocus=null,closingTimer;
+ let scene='corridor',mode='before',previousSlide='',returnFocus=null,closingTimer,compared=false;
  function setMode(value){
   const data=scenes[scene];mode=data.before?value:'after';
   before.hidden=mode!=='before';after.hidden=mode!=='after';
-  first.setAttribute('aria-pressed',String(mode==='before'));second.setAttribute('aria-pressed',String(mode==='after'));
   title.textContent=data.title+(data.before?' · 수정 '+(mode==='before'?'전 · UI 재현':'후'):'');
  }
  function open(name){
   clearTimeout(closingTimer);scene=name;const data=scenes[name];returnFocus=document.activeElement;
   before.src='presentation-assets/'+(data.before||data.after);after.src='presentation-assets/'+data.after;
   before.alt=data.title+' 수정 전 UI 재현 전체 화면';after.alt=data.title+' 실제 수정 후 화면';
-  first.parentElement.hidden=!data.before;close.textContent=name==='corridor'?'비교 마치기 →':'닫기 ×';
   modal.hidden=false;modal.classList.remove('leaving');modal.classList.add('entering');
   document.body.classList.add('interface-demo-open');document.querySelector('main').inert=true;
-  setMode('before');(data.before?second:close).focus();
+  setMode('before');title.focus();
  }
  function dismiss(animated=true){
+  if(scene==='corridor'&&animated)compared=true;
   document.body.classList.remove('interface-demo-open');document.querySelector('main').inert=false;
   if(!animated){clearTimeout(closingTimer);modal.hidden=true;modal.classList.remove('leaving');return}
   modal.classList.remove('entering');modal.classList.add('leaving');
   closingTimer=setTimeout(()=>{modal.hidden=true;modal.classList.remove('leaving');gallery.classList.remove('revealed');void gallery.offsetWidth;gallery.classList.add('revealed');if(returnFocus&&returnFocus.isConnected&&!returnFocus.closest('[hidden]'))returnFocus.focus();else document.querySelector('[data-demo="room"]').focus()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:450);
  }
- first.onclick=()=>setMode('before');second.onclick=()=>setMode('after');close.onclick=()=>dismiss();
  document.querySelectorAll('[data-demo]').forEach(button=>button.addEventListener('click',()=>open(button.dataset.demo)));
  document.addEventListener('keydown',e=>{
-  if(modal.hidden)return;
-  if(['ArrowRight','PageDown','ArrowLeft','PageUp','Escape'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();
-   if(e.key==='Escape')dismiss();else if(e.key==='ArrowLeft'||e.key==='PageUp')setMode('before');else if(scenes[scene].before&&mode==='before')setMode('after');else dismiss();
+  if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  const forwards=['ArrowRight','PageDown',' ','Enter'].includes(e.key),backwards=['ArrowLeft','PageUp'].includes(e.key);
+  if(!modal.hidden){
+   if(forwards||backwards||e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();
+    if(e.key==='Escape')dismiss();else if(backwards){if(mode==='after'&&scenes[scene].before)setMode('before');else dismiss()}else if(scenes[scene].before&&mode==='before')setMode('after');else dismiss();
+   }else if(e.key==='Tab'){e.preventDefault();title.focus()}
+   return;
   }
-  if(e.key==='Tab'){const buttons=[...modal.querySelectorAll('button')].filter(b=>!b.closest('[hidden]'));const firstButton=buttons[0],lastButton=buttons[buttons.length-1];if(e.shiftKey&&document.activeElement===firstButton){e.preventDefault();lastButton.focus()}else if(!e.shiftKey&&document.activeElement===lastButton){e.preventDefault();firstButton.focus()}}
+  if(previousSlide!=='interface')return;
+  const shortcuts={'1':'room','2':'light','3':'scroll','4':'ending','r':'corridor','R':'corridor'};
+  if(shortcuts[e.key]){e.preventDefault();e.stopImmediatePropagation();open(shortcuts[e.key]);return}
+  if(forwards&&!compared){e.preventDefault();e.stopImmediatePropagation();open('corridor')}
  },true);
- function sync(id){if(id===previousSlide)return;previousSlide=id;if(id==='interface'&&matchMedia('(min-width:801px)').matches)open('corridor');else dismiss(false)}
+ function sync(id){if(id===previousSlide)return;previousSlide=id;compared=false;dismiss(false)}
  document.addEventListener('presentationchange',e=>sync(e.detail.id));
  const current=document.querySelector('main>.slide:not([hidden])');sync(document.body.classList.contains('deck-mode')?current?.id:'');
 })();
