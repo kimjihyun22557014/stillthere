@@ -216,3 +216,17 @@ body.interface-demo-open .canvas-arrows{visibility:hidden}
 .deck-mode #experience .translation img{object-position:center}
 @media(min-width:801px) and (max-height:850px){.deck-mode #experience .translation article{grid-template-rows:24px 50px 70px auto}}
 @media(max-width:800px){#experience .translation img{object-position:center}}
+
+/* Shared title baseline for the content slides. */
+.deck-mode main>.slide:not(.clean-cover):not(.closing):not(.conclusion-slide){justify-content:flex-start;padding-top:4vh}
+.deck-mode main>.slide .section-heading{margin-bottom:24px}
+.deck-mode #origin .book-cover{justify-self:start}
+#demoTitle:focus,#demoTitle:focus-visible{outline:none;box-shadow:none}
+.demo-toolbar{align-self:center}
+@media(max-width:800px){.demo-toolbar{width:100%!important}}
+
+.journey-scene-image{aspect-ratio:16/9;background:transparent}
+.journey-scenes .filled-flow-arrow{top:calc((90vw - 128px)/5 * .28125 - 12px)}
+
+@media(min-width:801px) and (max-height:850px){.deck-mode .records-table th,.deck-mode .records-table td{padding-block:6px}}
+@media(max-width:800px){.journey-scenes .filled-flow-arrow{top:auto}}

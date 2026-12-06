@@ -74,10 +74,19 @@
  ending:{title:'눈에 띄는 엔딩 버튼',after:'ui-ending-after.jpg'}
  };
  let scene='corridor',mode='before',previousSlide='',returnFocus=null,closingTimer,compared=false;
+ function alignDemoTitle(){
+  const image=mode==='before'?before:after,stage=image.parentElement;
+  if(modal.hidden||!image.naturalWidth)return;
+  const width=Math.min(stage.clientWidth,stage.clientHeight*image.naturalWidth/image.naturalHeight);
+  title.parentElement.style.width=width+'px';
+ }
+ before.addEventListener('load',alignDemoTitle);after.addEventListener('load',alignDemoTitle);
+ window.addEventListener('resize',alignDemoTitle);
  function setMode(value){
   const data=scenes[scene];mode=data.before?value:'after';
   before.hidden=mode!=='before';after.hidden=mode!=='after';
-  title.textContent=data.title+(data.before?' · 수정 '+(mode==='before'?'전 · UI 재현':'후'):'');
+  title.textContent=data.before?(mode==='before'?'수정 전':'수정 후'):data.title;
+  requestAnimationFrame(alignDemoTitle);
  }
  function open(name){
   clearTimeout(closingTimer);scene=name;const data=scenes[name];returnFocus=document.activeElement;
