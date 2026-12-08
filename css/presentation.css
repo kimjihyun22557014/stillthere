@@ -219,6 +219,10 @@ body.interface-demo-open .canvas-arrows{visibility:hidden}
 
 /* Shared title baseline for the content slides. */
 .deck-mode main>.slide:not(.clean-cover):not(.closing):not(.conclusion-slide){justify-content:flex-start;padding-top:4vh}
+/* Center compact slides as a group, with top alignment when they need to scroll. */
+.deck-mode main > :is(#journey, #natural-inflow, #observations, #gap, #interface, #choices) {
+  justify-content: safe center;
+}
 .deck-mode main>.slide .section-heading{margin-bottom:24px}
 .deck-mode #origin .book-cover{justify-self:start}
 #demoTitle:focus,#demoTitle:focus-visible{outline:none;box-shadow:none}
