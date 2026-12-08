@@ -92,6 +92,7 @@ body{background:var(--paper)}
 .deck-mode .audience-flow h3{font-size:clamp(28px,2.4vw,40px)}
 .deck-mode .result-art{width:45%;align-self:center}
 .deck-mode .result-art img{width:100%;height:auto;max-height:none;object-fit:contain}
+.deck-mode #result .compact{margin-top:25px}
 .deck-mode #result .reflection{margin-top:18px;padding-top:16px}
 .deck-mode #result .reflection h3{font-size:20px}
 .closing.paper{background:#f1e7e5}
@@ -148,6 +149,7 @@ body{background:var(--paper)}
 @media(max-width:800px){.conclusion-slide{padding-block:90px}.conclusion-slide h2{font-size:36px;line-height:1.6}.conclusion-slide .conclusion-kicker{color:#77577c;font-size:15px}.conclusion-slide .conclusion-support{font-size:18px}}
 
 /* Full-scene comparison first, then the remaining refinements. */
+.deck-mode #interface .section-heading{margin-bottom:18px}
 .deck-mode #interface .interface-intro{font-size:clamp(16px,1.3vw,22px);margin-bottom:24px}
 .interface-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .interface-gallery article{min-width:0}
@@ -221,16 +223,21 @@ body.interface-demo-open .canvas-arrows{visibility:hidden}
   justify-content: safe center;
 }
 
+/* Keep the heading on the shared baseline and split spare space around the body. */
+.deck-mode .center-slide-body > .section-heading {
+  order: -1;
+}
+
+.deck-mode .center-slide-body::before,
+.deck-mode .center-slide-body::after {
+  content: "";
+  flex: 1 0 0px;
+}
+
+.deck-mode .center-slide-body::before {
+  flex-grow: 0.92;
+}
 .deck-mode main>.slide .section-heading{margin-bottom:24px}
-
-/* Give these slides a shared body start while keeping the heading at the top. */
-.deck-mode main > .aligned-slide-body > .section-heading + * {
-  margin-block-start: 0;
-}
-
-.deck-mode main > .aligned-slide-body > .section-heading {
-  margin-block-end: calc(24px + clamp(0px, 24dvh - 160px, 112px));
-}
 .deck-mode #origin .book-cover{justify-self:start}
 #demoTitle:focus,#demoTitle:focus-visible{outline:none;box-shadow:none}
 .demo-toolbar{align-self:center}
